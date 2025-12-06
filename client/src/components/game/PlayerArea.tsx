@@ -106,9 +106,9 @@ export default function PlayerArea({
       </div>
 
       <div className={cn(
-        "flex gap-3 items-center justify-center",
-        isVertical ? "flex-col" : "flex-row",
-        isBottom && "gap-4"
+        "flex items-center justify-center",
+        isVertical ? "flex-col gap-2" : "flex-row",
+        isBottom ? "gap-4" : "gap-1"
       )}>
         {player.hand.map((card, index) => (
           <SabaccCard
@@ -117,9 +117,9 @@ export default function PlayerArea({
             faceDown={!showCards && !player.isHuman}
             selected={selectedCardId === card.id}
             onClick={player.isHuman && onCardClick ? () => onCardClick(card.id) : undefined}
-            size={isBottom ? "lg" : "md"}
+            size={isBottom ? "lg" : "sm"}
             animated
-            className={cn(index > 0 && !isVertical && !isBottom && "-ml-6")}
+            className={cn(index > 0 && !isVertical && !isBottom && "-ml-4")}
           />
         ))}
       </div>

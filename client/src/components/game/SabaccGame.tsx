@@ -474,8 +474,17 @@ export default function SabaccGame() {
                       </span>
                     </div>
                   ) : (
-                    <div className="w-36 h-52 rounded-lg border-2 border-dashed border-amber-800/40 flex items-center justify-center">
-                      <span className="text-amber-700/60 text-sm">Junk Pile</span>
+                    <div className="relative flex items-center justify-center" style={{ width: 100, height: 140 }}>
+                      <svg width="100" height="140" viewBox="0 0 100 140" className="absolute">
+                        <polygon 
+                          points="15,16.8 85,16.8 100,70 85,123.2 15,123.2 0,70"
+                          fill="none"
+                          stroke="rgba(146, 64, 14, 0.4)"
+                          strokeWidth="2"
+                          strokeDasharray="8 4"
+                        />
+                      </svg>
+                      <span className="text-amber-700/60 text-sm z-10">Junk Pile</span>
                     </div>
                   )}
                 </div>
