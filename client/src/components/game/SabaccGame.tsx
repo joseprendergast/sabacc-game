@@ -448,36 +448,36 @@ export default function SabaccGame() {
               <div className="absolute inset-6 border-2 border-amber-800/40 rounded-2xl" />
               <div className="absolute inset-10 border border-amber-700/20 rounded-xl" />
               
-              <div className="flex items-center gap-16">
-                <div className="flex flex-col items-center gap-6">
+              <div className="flex items-center gap-12">
+                <div className="flex flex-col items-center gap-4">
                   <div className="relative">
-                    <SabaccCard faceDown size="lg" />
-                    <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-base text-foreground font-medium bg-black/60 px-3 py-1 rounded-full">
+                    <SabaccCard faceDown size="md" />
+                    <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-base text-foreground font-medium bg-black/60 px-3 py-1 rounded-full whitespace-nowrap">
                       Deck ({gameState.deck.length})
                     </span>
                   </div>
                 </div>
                 
-                <div className="flex flex-col items-center gap-6">
-                  <div className="flex gap-8">
+                <div className="flex flex-col items-center gap-4">
+                  <div className="flex gap-6">
                     <ChipStack amount={gameState.handPot} size="lg" label="Hand Pot" />
                     <ChipStack amount={gameState.sabaccPot} size="lg" label="Sabacc Pot" />
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-6">
+                <div className="flex flex-col items-center gap-4">
                   {gameState.junkPile.length > 0 ? (
                     <div className="relative">
-                      <SabaccCard card={gameState.junkPile[gameState.junkPile.length - 1]} size="lg" />
-                      <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-base text-foreground font-medium bg-black/60 px-3 py-1 rounded-full">
+                      <SabaccCard card={gameState.junkPile[gameState.junkPile.length - 1]} size="md" />
+                      <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-base text-foreground font-medium bg-black/60 px-3 py-1 rounded-full whitespace-nowrap">
                         Junk Pile
                       </span>
                     </div>
                   ) : (
-                    <div className="relative flex items-center justify-center" style={{ width: 100, height: 140 }}>
-                      <svg width="100" height="140" viewBox="0 0 100 140" className="absolute">
+                    <div className="relative flex items-center justify-center" style={{ width: 110, height: 165 }}>
+                      <svg width="110" height="165" viewBox="0 0 110 165" className="absolute">
                         <polygon 
-                          points="15,16.8 85,16.8 100,70 85,123.2 15,123.2 0,70"
+                          points="35.2,0 74.8,0 110,82.5 74.8,165 35.2,165 0,82.5"
                           fill="none"
                           stroke="rgba(146, 64, 14, 0.4)"
                           strokeWidth="2"
