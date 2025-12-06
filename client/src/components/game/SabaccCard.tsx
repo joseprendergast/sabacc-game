@@ -15,7 +15,7 @@ interface SabaccCardProps {
   selected?: boolean;
   onClick?: () => void;
   className?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
   animated?: boolean;
 }
 
@@ -44,9 +44,10 @@ const suitColors: Record<CardSuit, string> = {
 };
 
 const sizeClasses = {
-  sm: "w-16 h-24",
-  md: "w-20 h-30",
-  lg: "w-28 h-42",
+  sm: "w-20 h-28",
+  md: "w-28 h-40",
+  lg: "w-36 h-52",
+  xl: "w-44 h-64",
 };
 
 export default function SabaccCard({
@@ -76,8 +77,8 @@ export default function SabaccCard({
         )}
         data-testid="card-back"
       >
-        <div className="absolute inset-2 border border-amber-700/40 rounded-md" />
-        <div className="w-10 h-10 text-amber-600/60">
+        <div className="absolute inset-3 border-2 border-amber-700/40 rounded-md" />
+        <div className="w-14 h-14 text-amber-600/60">
           <svg viewBox="0 0 100 100" className="w-full h-full" fill="currentColor">
             <path d="M50 5 L65 35 L95 35 L70 55 L80 90 L50 70 L20 90 L30 55 L5 35 L35 35 Z" />
           </svg>
@@ -102,27 +103,27 @@ export default function SabaccCard({
       data-testid={`card-${card.suit}-${card.value}`}
     >
       <div className="absolute inset-1 flex flex-col p-1">
-        <div className={cn("flex items-center gap-0.5", suitColors[card.suit])}>
-          <span className="text-sm font-bold">{card.value > 0 ? `+${card.value}` : card.value}</span>
-          <div className="w-3 h-3">{suitIcons[card.suit]}</div>
+        <div className={cn("flex items-center gap-1", suitColors[card.suit])}>
+          <span className="text-base font-bold">{card.value > 0 ? `+${card.value}` : card.value}</span>
+          <div className="w-4 h-4">{suitIcons[card.suit]}</div>
         </div>
         
         <div className="flex-1 flex items-center justify-center">
           {isSylop ? (
             <div className="text-center">
-              <div className="text-2xl font-bold text-amber-600">0</div>
-              <div className="text-[8px] uppercase tracking-wider text-amber-700 font-semibold">Sylop</div>
+              <div className="text-4xl font-bold text-amber-600">0</div>
+              <div className="text-xs uppercase tracking-wider text-amber-700 font-semibold">Sylop</div>
             </div>
           ) : (
-            <div className={cn("text-3xl font-bold", suitColors[card.suit])}>
+            <div className={cn("text-5xl font-bold", suitColors[card.suit])}>
               {card.value > 0 ? `+${card.value}` : card.value}
             </div>
           )}
         </div>
 
-        <div className={cn("flex items-center gap-0.5 rotate-180", suitColors[card.suit])}>
-          <span className="text-sm font-bold">{card.value > 0 ? `+${card.value}` : card.value}</span>
-          <div className="w-3 h-3">{suitIcons[card.suit]}</div>
+        <div className={cn("flex items-center gap-1 rotate-180", suitColors[card.suit])}>
+          <span className="text-base font-bold">{card.value > 0 ? `+${card.value}` : card.value}</span>
+          <div className="w-4 h-4">{suitIcons[card.suit]}</div>
         </div>
       </div>
       

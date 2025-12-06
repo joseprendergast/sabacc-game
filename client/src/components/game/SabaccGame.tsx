@@ -403,13 +403,13 @@ export default function SabaccGame() {
       
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40 pointer-events-none" />
       
-      <div className="relative z-10 min-h-screen flex flex-col p-4 gap-4">
-        <header className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <h1 className="text-3xl font-bold text-primary tracking-wider">SABACC</h1>
-            <span className="text-sm text-muted-foreground">Corellian Spike</span>
+      <div className="relative z-10 min-h-screen flex flex-col p-6 gap-6">
+        <header className="flex items-center justify-between px-4">
+          <div className="flex items-center gap-6">
+            <h1 className="text-5xl font-bold text-primary tracking-widest drop-shadow-[0_0_10px_rgba(255,232,31,0.5)]">SABACC</h1>
+            <span className="text-lg text-muted-foreground font-medium">Corellian Spike</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-4">
             <RulesModal />
             <GameHUD
               round={gameState.round}
@@ -423,8 +423,8 @@ export default function SabaccGame() {
           </div>
         </header>
 
-        <div className="flex-1 flex flex-col items-center justify-center gap-6">
-          <div className="flex justify-center gap-8">
+        <div className="flex-1 flex flex-col items-center justify-center gap-8">
+          <div className="flex justify-center gap-6">
             {gameState.players.slice(1).map(player => (
               <PlayerArea
                 key={player.id}
@@ -438,35 +438,46 @@ export default function SabaccGame() {
           <div className="relative">
             <div
               className={cn(
-                "w-80 h-48 rounded-xl border-4 border-amber-900/60",
+                "w-[600px] h-[320px] rounded-3xl border-8 border-amber-900/70",
                 "bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950",
-                "flex items-center justify-center gap-8 shadow-2xl"
+                "flex items-center justify-center gap-12 shadow-[0_0_60px_rgba(0,0,0,0.8)]",
+                "relative"
               )}
               data-testid="sabacc-table"
             >
-              <div className="absolute inset-4 border border-amber-800/30 rounded-lg" />
+              <div className="absolute inset-6 border-2 border-amber-800/40 rounded-2xl" />
+              <div className="absolute inset-10 border border-amber-700/20 rounded-xl" />
               
-              <div className="flex flex-col items-center gap-4">
-                <div className="flex gap-4">
+              <div className="flex items-center gap-16">
+                <div className="flex flex-col items-center gap-6">
                   <div className="relative">
-                    <SabaccCard faceDown size="sm" />
-                    <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 text-xs text-muted-foreground">
+                    <SabaccCard faceDown size="lg" />
+                    <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-base text-foreground font-medium bg-black/60 px-3 py-1 rounded-full">
                       Deck ({gameState.deck.length})
                     </span>
                   </div>
-                  {gameState.junkPile.length > 0 && (
-                    <div className="relative">
-                      <SabaccCard card={gameState.junkPile[gameState.junkPile.length - 1]} size="sm" />
-                      <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 text-xs text-muted-foreground">
-                        Junk
-                      </span>
-                    </div>
-                  )}
                 </div>
                 
-                <div className="flex gap-6">
-                  <ChipStack amount={gameState.handPot} size="sm" label="Hand" />
-                  <ChipStack amount={gameState.sabaccPot} size="sm" label="Sabacc" />
+                <div className="flex flex-col items-center gap-6">
+                  <div className="flex gap-8">
+                    <ChipStack amount={gameState.handPot} size="lg" label="Hand Pot" />
+                    <ChipStack amount={gameState.sabaccPot} size="lg" label="Sabacc Pot" />
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center gap-6">
+                  {gameState.junkPile.length > 0 ? (
+                    <div className="relative">
+                      <SabaccCard card={gameState.junkPile[gameState.junkPile.length - 1]} size="lg" />
+                      <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-base text-foreground font-medium bg-black/60 px-3 py-1 rounded-full">
+                        Junk Pile
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="w-36 h-52 rounded-lg border-2 border-dashed border-amber-800/40 flex items-center justify-center">
+                      <span className="text-amber-700/60 text-sm">Junk Pile</span>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -481,7 +492,7 @@ export default function SabaccGame() {
           />
         </div>
 
-        <footer className="flex justify-center">
+        <footer className="flex justify-center pb-4">
           <BettingControls
             phase={currentPlayer.isHuman ? gameState.phase : "waiting"}
             currentBet={gameState.currentBet}
@@ -497,7 +508,7 @@ export default function SabaccGame() {
             onDraw={handleDraw}
             onStand={handleStand}
             onDiscard={handleDiscard}
-            className="w-full max-w-2xl"
+            className="w-full max-w-3xl"
           />
         </footer>
       </div>
