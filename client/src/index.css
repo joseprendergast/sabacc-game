@@ -43,9 +43,9 @@
   --chart-3: 0 84% 45%;
   --chart-4: 280 65% 35%;
   --chart-5: 160 60% 35%;
-  --font-sans: Open Sans, sans-serif;
+  --font-sans: 'Space Grotesk', sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: Menlo, monospace;
+  --font-mono: 'Space Mono', monospace;
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
